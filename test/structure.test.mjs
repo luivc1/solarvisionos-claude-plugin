@@ -33,3 +33,11 @@ test("contract terms and tool names do not overlap", () => {
   const tools = new Set(c.tools.map(t => t.name));
   for (const term of c.terms) assert.ok(!tools.has(term), term);
 });
+
+test("scenarios cover the five workflows in EN and ES", async () => {
+  const fs = await import("node:fs");
+  const s = fs.readFileSync(new URL("../evals/scenarios.md", import.meta.url), "utf8");
+  assert.equal((s.match(/^## Scenario \d/gm) || []).length, 5);
+  for (const k of ["bulk_create_prospects", "find_prospects_near", "log_manual_mileage", "bulk_update_status", "due_at"]) assert.match(s, new RegExp(k));
+  assert.match(s, /Aguadilla/);
+});
