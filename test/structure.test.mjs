@@ -41,3 +41,8 @@ test("scenarios cover the five workflows in EN and ES", async () => {
   for (const k of ["bulk_create_prospects", "find_prospects_near", "log_manual_mileage", "bulk_update_status", "due_date"]) assert.match(s, new RegExp(k));
   assert.match(s, /Aguadilla/);
 });
+
+test("plugin.json links the SolarVisionOS privacy policy", () => {
+  const p = readJson("plugins/solarvisionos/.claude-plugin/plugin.json");
+  assert.equal(p.privacyPolicyUrl, "https://solarvisionos.com/legal/privacy");
+});

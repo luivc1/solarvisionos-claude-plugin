@@ -27,7 +27,7 @@ After installing, it also works in the Claude mobile app.
 In Claude Code: `/plugin install solarvisionos --marketplace luivc1/solarvisionos-claude-plugin`
 
 ## Privacy
-Claude only sees what your SVOS account can see in the app. You can disconnect anytime from SVOS Settings > AI Connections.
+Claude only sees what your SVOS account can see in the app. You can disconnect anytime from SVOS Settings > AI Connections. Full policy: https://solarvisionos.com/legal/privacy
 
 ---
 
@@ -58,4 +58,4 @@ Luego de instalarlo, también funciona en la app móvil de Claude.
 En Claude Code: `/plugin install solarvisionos --marketplace luivc1/solarvisionos-claude-plugin`
 
 ## Privacidad
-Claude solo ve lo que tu cuenta de SVOS puede ver en la app. Puedes desconectarlo cuando quieras desde SVOS Configuración > Conexiones de IA.
+Claude solo ve lo que tu cuenta de SVOS puede ver en la app. Puedes desconectarlo cuando quieras desde SVOS Configuración > Conexiones de IA. Política completa: https://solarvisionos.com/legal/privacy
