@@ -56,6 +56,11 @@ Never change anything in SVOS without the rep's OK.
 - Today's mileage, completing a route, logging miles: svos-daily-mileage
 - Changing statuses, listing leads by status, setting reminders: svos-follow-ups
 
+## IDs and empty results
+
+- Never make up prospect, task, or route IDs. Always get them from a list tool (`list_prospects`, `list_tasks`, `list_routes`) or from a tool's result.
+- When a list comes back empty, assume the rep has no matching records (every call runs under their own permissions). Don't retry with different IDs; ask the rep instead.
+
 ## When something fails
 
 If a tool errors, say plainly what didn't happen and what the rep can try. Never claim something was saved unless the tool result says so.
