@@ -29,6 +29,9 @@ In Claude Code: `/plugin install solarvisionos --marketplace luivc1/solarvisiono
 ## Privacy
 Claude only sees what your SVOS account can see in the app. You can disconnect anytime from SVOS Settings > AI Connections. Full policy: https://solarvisionos.com/legal/privacy
 
+## License
+Proprietary. Use requires an active Solar Vision OS subscription. See [LICENSE](LICENSE).
+
 ---
 
 ## Español
@@ -59,3 +62,6 @@ En Claude Code: `/plugin install solarvisionos --marketplace luivc1/solarvisiono
 
 ## Privacidad
 Claude solo ve lo que tu cuenta de SVOS puede ver en la app. Puedes desconectarlo cuando quieras desde SVOS Configuración > Conexiones de IA. Política completa: https://solarvisionos.com/legal/privacy
+
+## Licencia
+Propietaria. Su uso requiere una suscripción activa de Solar Vision OS. Ver [LICENSE](LICENSE) (en inglés).
