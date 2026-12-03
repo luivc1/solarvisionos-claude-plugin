@@ -1,0 +1,35 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readJson, listSkills, readSkill, toolNamesIn } from "./helpers.mjs";
+
+const EXPECTED = ["svos-basics"];
+const contract = readJson("contracts/tools.json");
+const known = new Set([...contract.tools.map(t => t.name), ...contract.terms]);
+
+test("each expected skill exists with matching frontmatter name", () => {
+  for (const s of EXPECTED) assert.equal(readSkill(s).frontmatter.name, s);
+});
+
+test("descriptions are under 1024 chars and include an English and a Spanish trigger", () => {
+  for (const s of listSkills()) {
+    const d = readSkill(s).frontmatter.description;
+    assert.ok(d && d.length <= 1024, `${s}: description length`);
+    assert.match(d, /SolarVisionOS|SVOS/, s);
+    assert.match(d, /[áéíóúñ]|prospecto|ruta|millaje|seguimiento/i, s);
+  }
+});
+
+test("skills only reference tools and terms in the contract", () => {
+  for (const s of listSkills()) for (const n of toolNamesIn(readSkill(s).body)) assert.ok(known.has(n), `${s}: unknown \`${n}\``);
+});
+
+test("basics pins the shared rules", () => {
+  const b = readSkill("svos-basics").body;
+  assert.match(b, /`confirm_token`/);
+  assert.match(b, /new preview/i);
+  assert.match(b, /America\/Puerto_Rico/);
+  assert.match(b, /`upgrade_required`/);
+  assert.match(b, /needs location/i);
+  assert.match(b, /necesita ubicación/i);
+  assert.match(b, /GoHighLevel/);
+});
