@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readJson, listSkills, readSkill, toolNamesIn } from "./helpers.mjs";
 
-const EXPECTED = ["svos-basics", "svos-lead-import", "svos-find-nearby"];
+const EXPECTED = ["svos-basics", "svos-lead-import", "svos-find-nearby", "svos-daily-mileage"];
 const contract = readJson("contracts/tools.json");
 const known = new Set([...contract.tools.map(t => t.name), ...contract.terms]);
 
@@ -54,4 +54,14 @@ test("find nearby states the resolved place, handles not found, and plans routes
   assert.match(b, /`create_route_calculation`/);
   assert.match(b, /\b23\b/);
   assert.match(b, /Power/);
+});
+
+test("daily mileage covers the three paths, real driving order, and the Pro upgrade", () => {
+  const b = readSkill("svos-daily-mileage").body;
+  for (const n of ["list_routes", "complete_route", "log_manual_mileage", "create_route_calculation"]) assert.match(b, new RegExp("`" + n + "`"));
+  assert.match(b, /optimize: "none"/);
+  assert.match(b, /start/i);
+  assert.match(b, /`already_completed`/);
+  assert.match(b, /`upgrade_required`/);
+  assert.match(b, /\bonce\b/i);
 });
