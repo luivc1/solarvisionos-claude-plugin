@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readJson, listSkills, readSkill, toolNamesIn } from "./helpers.mjs";
 
-const EXPECTED = ["svos-basics"];
+const EXPECTED = ["svos-basics", "svos-lead-import"];
 const contract = readJson("contracts/tools.json");
 const known = new Set([...contract.tools.map(t => t.name), ...contract.terms]);
 
@@ -32,4 +32,15 @@ test("basics pins the shared rules", () => {
   assert.match(b, /needs location/i);
   assert.match(b, /necesita ubicación/i);
   assert.match(b, /GoHighLevel/);
+});
+
+test("lead import covers batching, preview counts, unlocated, duplicates, and single entry", () => {
+  const b = readSkill("svos-lead-import").body;
+  assert.match(b, /`bulk_create_prospects`/);
+  assert.match(b, /\b50\b/);
+  assert.match(b, /`create_unlocated`/);
+  assert.match(b, /`skip_duplicate`/);
+  assert.match(b, /`location_text`/);
+  assert.match(b, /single|one lead|una sola/i);
+  assert.match(b, /svos-basics/);
 });
