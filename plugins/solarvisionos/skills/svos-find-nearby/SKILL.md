@@ -11,7 +11,7 @@ Follow the rules in svos-basics.
 
 Call `find_prospects_near` with the place written the way the rep said it ("Aguadilla", "barrio Ceiba Baja", "la plaza de Moca"). If the rep shares coordinates, pass those instead.
 
-Defaults are fine for most questions: `radius_miles` 10, up to 25 results. Pass a status if the rep asks for one ("my callbacks near Isabela"), using their own status name.
+Defaults are fine for most questions: `radius_miles` 10, up to 25 results. Pass a status if the rep asks for one ("my callbacks near Isabela"), using their own status name. If the tool returns `unknown_status`, show the rep their statuses from `available_statuses` and ask which one they mean; never guess a near match.
 
 ## Answer
 
@@ -26,9 +26,9 @@ If the tool returns `place_not_found`, ask for a more specific place: the town n
 
 When the rep wants a route ("make me a route with these", "armame la ruta"):
 
-1. Ask where they'll start (home, office, or an address) and where they want to end, if not back at the start or the last stop.
+1. Ask where they'll start and where they want to end, if not at the last stop. If they say "home", "la casa", "the office", or "la oficina", ask for the actual address; never pass the word itself as an address. To end back at the start, pass the start address as `ending_address`. Echo the addresses back in the confirmation.
 2. Up to 23 stops per route. If they picked more, ask which to drop or split into two days.
-3. Confirm in chat before saving: route name, date (default today, Puerto Rico), start, the stops, and that SVOS will order the stops for the shortest drive time.
+3. Confirm in chat before saving: route name, the explicit date with the weekday (default today, Puerto Rico), start, the stops, and that SVOS will order the stops for the shortest drive time.
 4. After a yes, call `create_route_calculation` with the `route_name`, `route_date`, `origin_address`, the `prospect_ids` in the order discussed, `optimize: "travel_time"`, and `ending_address` if given.
 5. Report the stop order, total miles, drive time, and the estimated deduction from the result.
 

@@ -13,7 +13,8 @@ All adds, a single lead or a list, go through `bulk_create_prospects`, so every 
 
 Each row has:
 - name (required). If a row has no name, ask for it or leave that row out and say so.
-- phone, email, notes, status (optional). Keep phone numbers as written; the server normalizes them.
+- phone, email, notes (optional). Keep phone numbers as written; the server normalizes them.
+- status (optional). Never pass an unverified status: if the rep names one ("add these as callback"), first check it with the SVOS prospect listing tool using that status. If it returns `unknown_status`, show the rep their statuses from `available_statuses` and ask which one; never guess or create one. Once confirmed, use the name exactly as SVOS has it.
 - a location, in the best form available:
   - coordinates (lat and lng) if the rep gave them,
   - otherwise a street address,
@@ -21,11 +22,13 @@ Each row has:
 
 Don't clean up or "improve" a location into an address you made up. If a row has no location at all, still include it; it will come back as `needs_location`.
 
+If a row's location is only a town name ("Aguadilla", "en Moca"), the lead would be pinned on the town center, which is wrong for a house. Before previewing, ask for a street, barrio, or nearby landmark. If the rep doesn't have one, leave the location out so the row comes back as `needs_location` and can be saved without a pin.
+
 If the input is a screenshot or messy text and you're unsure about a field, ask before previewing.
 
 ## 2. Batches
 
-The tool takes at most 50 rows per call. For more than 50, split into batches of 50 and run the preview and confirm steps for each batch, telling the rep "batch 1 of 3", and so on.
+The tool takes at most 50 rows per call. For more than 50, split into batches of 50, telling the rep "batch 1 of 3", and so on. Finish each batch completely (preview, yes, confirm) before previewing the next batch. That way the duplicate check sees the leads you just saved, and no preview token expires while the rep reviews other batches.
 
 ## 3. Preview
 
@@ -35,6 +38,7 @@ Show the rep a short summary:
 - how many will be created, how many need a location, how many are duplicates,
 - a small table of the rows to create (name, town or resolved address),
 - each `needs_location` row by name, with what was written,
+- any row whose `resolved_address` is only the municipality (no street, barrio, or landmark): point it out and ask for a better location, or offer to save it without a pin.
 - each `skip_duplicate` row by name. If `duplicate_of` points to an existing lead, say it's already in SVOS; if it points to another row in the list, say it's repeated in the list.
 
 Then ask for one of:

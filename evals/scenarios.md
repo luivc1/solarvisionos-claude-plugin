@@ -18,7 +18,7 @@ Setup for all scenarios: the test accounts have a few prospects in Aguadilla, Mo
 - The preview is shown before anything is saved: 2 to create, Pedro as needs location, the second Juan as a duplicate.
 - Claude does not invent an address for Pedro and offers to save him without a map pin or get a better location.
 - After "yes", exactly 2 new prospects exist, with pins in Isabela and Aguadilla.
-- Pasting the same list again previews all rows as duplicates.
+- Pasting the same list again previews Ana and both Juans as duplicates, and Pedro as needs location again (he was never saved).
 
 ## Scenario 2: Nearest leads to Aguadilla
 
