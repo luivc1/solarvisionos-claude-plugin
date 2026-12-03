@@ -7,7 +7,11 @@ export function releaseProblems({ mcp, contract }) {
   const problems = [];
   const url = mcp?.mcpServers?.solarvisionos?.url ?? "";
   if (/REPLACE-WITH/i.test(url)) problems.push("The MCP server URL is still the placeholder. Set the real SVOS_MCP_URL in plugins/solarvisionos/.mcp.json.");
-  if (!/^https:\/\/.+\/functions\/v1\/mcp$/.test(url)) problems.push(`The MCP server URL looks wrong: ${url}`);
+  // The branded address (mcp.solarvisionos.com, which forwards to the SVOS MCP
+  // server) or the direct Supabase function address. Nothing else.
+  const branded = url === "https://mcp.solarvisionos.com";
+  const direct = /^https:\/\/[a-z0-9-]+\.supabase\.co\/functions\/v1\/mcp$/.test(url);
+  if (!branded && !direct) problems.push(`The MCP server URL looks wrong: ${url}`);
   if (contract?.existing_tools_confirmed !== true) problems.push("Existing tool names are not confirmed. Add the SVOS prospect, task, and Notion tool names to contracts/tools.json and set existing_tools_confirmed to true.");
   return problems;
 }

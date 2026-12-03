@@ -20,3 +20,20 @@ test("release check flags unconfirmed existing tool names", () => {
   const contract = { ...good.contract, existing_tools_confirmed: false };
   assert.match(releaseProblems({ ...good, contract }).join("\n"), /existing tool names/i);
 });
+
+test("release check accepts the branded SVOS MCP address", () => {
+  const mcp = { mcpServers: { solarvisionos: { type: "http", url: "https://mcp.solarvisionos.com" } } };
+  assert.deepEqual(releaseProblems({ ...good, mcp }), []);
+});
+
+test("release check flags any other host, plain http, or extra paths", () => {
+  for (const url of [
+    "https://mcp.example.com",
+    "http://mcp.solarvisionos.com",
+    "https://mcp.solarvisionos.com.evil.com",
+    "https://mcp.solarvisionos.com/other",
+  ]) {
+    const mcp = { mcpServers: { solarvisionos: { type: "http", url } } };
+    assert.match(releaseProblems({ ...good, mcp }).join("\n"), /looks wrong/i, url);
+  }
+});

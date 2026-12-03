@@ -17,7 +17,7 @@ test("plugin.json name and version", () => {
 test(".mcp.json points at the SVOS MCP server over http with no secrets", () => {
   const s = readJson("plugins/solarvisionos/.mcp.json").mcpServers.solarvisionos;
   assert.equal(s.type, "http");
-  assert.match(s.url, /^https:\/\/.+\/functions\/v1\/mcp$/);
+  assert.equal(s.url, "https://mcp.solarvisionos.com");
   assert.equal(JSON.stringify(s).match(/key|secret|token|authorization/i), null);
 });
 
