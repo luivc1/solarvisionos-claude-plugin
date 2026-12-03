@@ -1,6 +1,79 @@
 {
-  "existing_tools_confirmed": false,
+  "existing_tools_confirmed": true,
   "tools": [
+    {
+      "name": "list_prospects",
+      "min_tier": "pro",
+      "writes": false,
+      "confirm_token": false,
+      "inputs": [
+        "status",
+        "limit"
+      ]
+    },
+    {
+      "name": "create_prospect",
+      "min_tier": "pro",
+      "writes": true,
+      "confirm_token": false,
+      "inputs": [
+        "contact_name",
+        "address",
+        "phone",
+        "lat",
+        "lng",
+        "notes",
+        "status"
+      ]
+    },
+    {
+      "name": "update_prospect",
+      "min_tier": "pro",
+      "writes": true,
+      "confirm_token": false,
+      "inputs": [
+        "id",
+        "contact_name",
+        "address",
+        "phone",
+        "lat",
+        "lng",
+        "notes",
+        "status"
+      ]
+    },
+    {
+      "name": "list_tasks",
+      "min_tier": "pro",
+      "writes": false,
+      "confirm_token": false,
+      "inputs": [
+        "status",
+        "limit"
+      ]
+    },
+    {
+      "name": "create_task",
+      "min_tier": "pro",
+      "writes": true,
+      "confirm_token": false,
+      "inputs": [
+        "title",
+        "description",
+        "priority",
+        "due_date",
+        "prospect_id"
+      ]
+    },
+    {
+      "name": "sync_prospects_to_notion",
+      "min_tier": "pro",
+      "writes": true,
+      "confirm_token": false,
+      "inputs": [
+        "prospect_ids"
+      ]
+    },
     {
       "name": "find_prospects_near",
       "min_tier": "pro",
@@ -106,7 +179,6 @@
     "origin_address",
     "ending_address",
     "travel_mode",
-    "due_at",
     "upgrade_required",
     "required_tier",
     "message_en",
@@ -118,6 +190,10 @@
     "origin_lat",
     "origin_lng",
     "ending_lat",
-    "ending_lng"
-  ]
+    "ending_lng",
+    "due_date",
+    "contact_name",
+    "route_calculation_id"
+  ],
+  "existing_tools_source": "SVOS MCP tool list and schemas shared by Wiz on 2026-12-02 (src/lib/mcp/tools/)"
 }

@@ -72,7 +72,7 @@ test("follow-ups uses the rep's statuses and creates SVOS tasks with PR time", (
   assert.match(b, /`unknown_status`/);
   assert.match(b, /`available_statuses`/);
   assert.match(b, /never create|do not invent|never invent/i);
-  assert.match(b, /`due_at`/);
+  assert.match(b, /`due_date`/);
   assert.match(b, /-04:00/);
   assert.match(b, /calendar/i);
 });

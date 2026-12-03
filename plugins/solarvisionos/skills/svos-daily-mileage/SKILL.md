@@ -35,7 +35,7 @@ If several routes exist that day, list them and ask which.
 1. Ask where they started. If they say "home", "la casa", "the office", or "la oficina", ask for the actual address; never pass the word itself as an address. Echo the address back in the confirmation.
 2. Ask whether they returned to the start at the end, or where they ended.
 3. Ask for the visit order if they didn't say it. The miles must match the real trip.
-4. Find each lead with the SVOS prospect tools (by name). If a name matches more than one lead, ask which.
+4. Find each lead with `list_prospects` (match on the contact name). If a name matches more than one lead, ask which.
 5. Confirm in chat: explicit date, start address, stops in visit order, end. After a yes, call `create_route_calculation` with `route_name` (for example "Ruta 2026-12-02"), `route_date`, `origin_address`, `prospect_ids` in visit order, and `optimize: "none"`. If they returned to the start, pass `ending_address` the same as the start address; otherwise the route ends at the last stop and the drive home is lost. If they ended somewhere else, pass that address. Never optimize here: an optimized order gives different miles than they actually drove.
 6. The result has `total_miles` and the deduction. Continue with path 1, steps 4 and 5, to complete it.
 

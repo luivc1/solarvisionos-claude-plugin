@@ -12,9 +12,9 @@ All adds, a single lead or a list, go through `bulk_create_prospects`, so every 
 ## 1. Turn what the rep gave you into rows
 
 Each row has:
-- name (required). If a row has no name, ask for it or leave that row out and say so.
-- phone, email, notes (optional). Keep phone numbers as written; the server normalizes them.
-- status (optional). Never pass an unverified status: if the rep names one ("add these as callback"), first check it with the SVOS prospect listing tool using that status. If it returns `unknown_status`, show the rep their statuses from `available_statuses` and ask which one; never guess or create one. Once confirmed, use the name exactly as SVOS has it.
+- `contact_name` (required): the contact or property owner. If a row has no name, ask for it or leave that row out and say so.
+- phone and notes (optional; SVOS prospects have no email field, so put an email in the notes). Keep phone numbers as written; the server normalizes them.
+- status (optional). Never pass an unverified status: if the rep names one ("add these as callback"), first check it with `list_prospects` using that status and `limit` 1. If it returns `unknown_status`, show the rep their statuses from `available_statuses` and ask which one; never guess or create one. Once confirmed, use the name exactly as SVOS has it.
 - a location, in the best form available:
   - coordinates (lat and lng) if the rep gave them,
   - otherwise a street address,

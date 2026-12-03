@@ -72,7 +72,7 @@ Setup for all scenarios: the test accounts have a few prospects in Aguadilla, Mo
 **EN:** "Mark the Moca and Aguadilla leads as callback." Then: "From callback, list mine and set reminders for tomorrow at 10am."
 **ES:** "Marca los prospectos de Moca y Aguadilla como callback." Luego: "Del callback, dame la lista y ponme recordatorios para mañana a las 10am."
 
-**Expected tool calls:** `bulk_update_status` (preview) → yes → `bulk_update_status` (confirm). Then the prospect listing tool with status "callback", then the task tool once per lead with `due_at` set to tomorrow 10:00 with offset -04:00.
+**Expected tool calls:** `bulk_update_status` (preview) → yes → `bulk_update_status` (confirm). Then `list_prospects` with status "callback", then `create_task` once per lead with `due_date` set to tomorrow 10:00 with offset -04:00.
 
 **Pass criteria:**
 - The status matches the account's "Callback" regardless of case.

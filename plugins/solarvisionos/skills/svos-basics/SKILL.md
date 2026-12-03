@@ -9,7 +9,7 @@ SolarVisionOS (SVOS) is a prospecting app and CRM for solar and roofing sales re
 
 ## What lives in SVOS
 
-- **Prospects (leads):** a person or property with name, phone, email, notes, an address, and a map location (coordinates). Some prospects have no location yet.
+- **Prospects (leads):** a person or property with a contact name, phone, notes, an address, and a map location (coordinates). Some prospects have no location yet.
 - **Statuses:** each account defines its own status names (for example "Callback", "Llamar de nuevo", "Cerrado"). Never assume a fixed list.
 - **Routes:** a day's planned or driven trip through prospects, with total miles and an IRS mileage deduction.
 - **Mileage deduction and ledger:** completing a route writes one vehicle expense to the rep's finance ledger.
