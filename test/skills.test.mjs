@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readJson, listSkills, readSkill, toolNamesIn } from "./helpers.mjs";
 
-const EXPECTED = ["svos-basics", "svos-lead-import"];
+const EXPECTED = ["svos-basics", "svos-lead-import", "svos-find-nearby"];
 const contract = readJson("contracts/tools.json");
 const known = new Set([...contract.tools.map(t => t.name), ...contract.terms]);
 
@@ -43,4 +43,15 @@ test("lead import covers batching, preview counts, unlocated, duplicates, and si
   assert.match(b, /`location_text`/);
   assert.match(b, /single|one lead|una sola/i);
   assert.match(b, /svos-basics/);
+});
+
+test("find nearby states the resolved place, handles not found, and plans routes on Power only", () => {
+  const b = readSkill("svos-find-nearby").body;
+  assert.match(b, /`find_prospects_near`/);
+  assert.match(b, /`resolved_place`/);
+  assert.match(b, /`place_not_found`/);
+  assert.match(b, /`missing_coordinates_count`/);
+  assert.match(b, /`create_route_calculation`/);
+  assert.match(b, /\b23\b/);
+  assert.match(b, /Power/);
 });
