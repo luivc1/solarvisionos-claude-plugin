@@ -1,0 +1,26 @@
+{
+  "existing_tools_confirmed": false,
+  "tools": [
+    { "name": "find_prospects_near", "min_tier": "pro", "writes": false, "confirm_token": false },
+    { "name": "bulk_create_prospects", "min_tier": "pro", "writes": true, "confirm_token": true },
+    { "name": "bulk_update_status", "min_tier": "pro", "writes": true, "confirm_token": true },
+    { "name": "list_routes", "min_tier": "power", "writes": false, "confirm_token": false },
+    { "name": "complete_route", "min_tier": "power", "writes": true, "confirm_token": true },
+    { "name": "log_manual_mileage", "min_tier": "power", "writes": true, "confirm_token": true },
+    { "name": "create_route_calculation", "min_tier": "power", "writes": true, "confirm_token": false },
+    { "name": "update_route_calculation", "min_tier": "power", "writes": true, "confirm_token": false }
+  ],
+  "terms": [
+    "radius_miles", "resolved_place", "distance_miles", "missing_coordinates_count", "place_not_found",
+    "location_text", "create_unlocated", "confirm_token", "expires_at", "row_index", "resolved_address",
+    "duplicate_of", "needs_location", "skip_duplicate",
+    "prospect_ids", "prospect_id", "not_found", "unknown_status", "available_statuses", "current_status", "status_id",
+    "date_from", "date_to", "route_id", "route_date", "route_name", "already_completed", "total_miles",
+    "calculated_deduction", "mileage_rate", "tax_year", "expense_id", "tracking_method", "manual_entry",
+    "total_stops", "stops_completed", "total_duration_minutes",
+    "origin_address", "ending_address", "travel_mode",
+    "due_at",
+    "upgrade_required", "required_tier", "message_en", "message_es", "upgrade_url",
+    "confirm_invalid", "confirm_expired", "confirm_mismatch"
+  ]
+}

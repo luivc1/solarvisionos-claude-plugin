@@ -1,0 +1,35 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readJson } from "./helpers.mjs";
+
+test("marketplace lists solarvisionos at ./plugins/solarvisionos", () => {
+  const m = readJson(".claude-plugin/marketplace.json");
+  assert.equal(m.name, "solarvisionos");
+  assert.deepEqual(m.plugins.map(p => [p.name, p.source]), [["solarvisionos", "./plugins/solarvisionos"]]);
+});
+
+test("plugin.json name and version", () => {
+  const p = readJson("plugins/solarvisionos/.claude-plugin/plugin.json");
+  assert.equal(p.name, "solarvisionos");
+  assert.match(p.version, /^\d+\.\d+\.\d+$/);
+});
+
+test(".mcp.json points at the SVOS MCP server over http with no secrets", () => {
+  const s = readJson("plugins/solarvisionos/.mcp.json").mcpServers.solarvisionos;
+  assert.equal(s.type, "http");
+  assert.match(s.url, /^https:\/\/.+\/functions\/v1\/mcp$/);
+  assert.equal(JSON.stringify(s).match(/key|secret|token|authorization/i), null);
+});
+
+test("contract has the six new tools and the route tools with the right tiers", () => {
+  const t = Object.fromEntries(readJson("contracts/tools.json").tools.map(x => [x.name, x]));
+  for (const n of ["find_prospects_near", "bulk_create_prospects", "bulk_update_status"]) assert.equal(t[n].min_tier, "pro", n);
+  for (const n of ["list_routes", "complete_route", "log_manual_mileage", "create_route_calculation", "update_route_calculation"]) assert.equal(t[n].min_tier, "power", n);
+  for (const n of ["bulk_create_prospects", "bulk_update_status", "complete_route", "log_manual_mileage"]) assert.equal(t[n].confirm_token, true, n);
+});
+
+test("contract terms and tool names do not overlap", () => {
+  const c = readJson("contracts/tools.json");
+  const tools = new Set(c.tools.map(t => t.name));
+  for (const term of c.terms) assert.ok(!tools.has(term), term);
+});

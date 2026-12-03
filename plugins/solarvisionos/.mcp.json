@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "solarvisionos": {
+      "type": "http",
+      "url": "https://REPLACE-WITH-SVOS-PROJECT.supabase.co/functions/v1/mcp"
+    }
+  }
+}

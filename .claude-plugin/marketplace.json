@@ -1,0 +1,14 @@
+{
+  "name": "solarvisionos",
+  "owner": { "name": "SolarVisionOS", "url": "https://solarvisionos.com" },
+  "metadata": {
+    "description": "Official SolarVisionOS plugins for Claude. / Plugins oficiales de SolarVisionOS para Claude."
+  },
+  "plugins": [
+    {
+      "name": "solarvisionos",
+      "source": "./plugins/solarvisionos",
+      "description": "Manage your SolarVisionOS prospects, routes, mileage, and follow-ups by chatting. / Maneja tus prospectos, rutas, millaje y seguimientos de SolarVisionOS conversando."
+    }
+  ]
+}
