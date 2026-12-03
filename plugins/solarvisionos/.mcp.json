@@ -2,7 +2,7 @@
   "mcpServers": {
     "solarvisionos": {
       "type": "http",
-      "url": "https://fyptkzmnknwavaotqkem.supabase.co/functions/v1/mcp"
+      "url": "https://mcp.solarvisionos.com"
     }
   }
 }

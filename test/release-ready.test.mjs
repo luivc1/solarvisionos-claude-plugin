@@ -5,7 +5,7 @@ import { ROOT, readJson, readSkill } from "./helpers.mjs";
 import { releaseProblems } from "../scripts/release-check.mjs";
 
 test(".mcp.json uses the live SVOS MCP server URL", () => {
-  assert.equal(readJson("plugins/solarvisionos/.mcp.json").mcpServers.solarvisionos.url, "https://fyptkzmnknwavaotqkem.supabase.co/functions/v1/mcp");
+  assert.equal(readJson("plugins/solarvisionos/.mcp.json").mcpServers.solarvisionos.url, "https://mcp.solarvisionos.com");
 });
 
 test("repo uses the SolarVisionOS proprietary license", () => {
