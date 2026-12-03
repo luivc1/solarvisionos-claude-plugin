@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readJson, listSkills, readSkill, toolNamesIn } from "./helpers.mjs";
 
-const EXPECTED = ["svos-basics", "svos-lead-import", "svos-find-nearby", "svos-daily-mileage"];
+const EXPECTED = ["svos-basics", "svos-lead-import", "svos-find-nearby", "svos-daily-mileage", "svos-follow-ups"];
 const contract = readJson("contracts/tools.json");
 const known = new Set([...contract.tools.map(t => t.name), ...contract.terms]);
 
@@ -64,4 +64,15 @@ test("daily mileage covers the three paths, real driving order, and the Pro upgr
   assert.match(b, /`already_completed`/);
   assert.match(b, /`upgrade_required`/);
   assert.match(b, /\bonce\b/i);
+});
+
+test("follow-ups uses the rep's statuses and creates SVOS tasks with PR time", () => {
+  const b = readSkill("svos-follow-ups").body;
+  assert.match(b, /`bulk_update_status`/);
+  assert.match(b, /`unknown_status`/);
+  assert.match(b, /`available_statuses`/);
+  assert.match(b, /never create|do not invent|never invent/i);
+  assert.match(b, /`due_at`/);
+  assert.match(b, /-04:00/);
+  assert.match(b, /calendar/i);
 });
