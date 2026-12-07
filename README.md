@@ -29,6 +29,8 @@ Manage your SolarVisionOS prospects, routes, mileage, and follow-ups by chatting
 | "Plan tomorrow's route through my leads in Mayagüez" | Builds a route ordered for the shortest drive | Power |
 | "Calculate today's mileage and add it" | Logs the miles and the IRS deduction to your ledger | Power |
 
+More copy-ready prompts, in English and Spanish: see the [prompt library](prompts/README.md).
+
 ## How it works
 
 ```mermaid
@@ -142,6 +144,8 @@ Maneja tus prospectos, rutas, millaje y seguimientos de SolarVisionOS conversand
 | "¿A quién le doy seguimiento hoy?" y luego "Registra que llamé a María y no contestó, recuérdamelo mañana a las 9" | Te muestra los prospectos atrasados, para hoy o sin contactar, y registra las llamadas que hiciste con su recordatorio | Pro |
 | "Ármame la ruta de mañana con mis prospectos en Mayagüez" | Arma una ruta en el orden más corto para guiar | Power |
 | "Calcula el millaje de hoy y añádelo" | Registra las millas y la deducción del IRS en tu libro de gastos | Power |
+
+Más prompts listos para copiar, en español e inglés: mira la [biblioteca de prompts](prompts/README.md).
 
 ## Cómo funciona
 
