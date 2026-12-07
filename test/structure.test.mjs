@@ -46,3 +46,12 @@ test("plugin.json links the SolarVisionOS privacy policy", () => {
   const p = readJson("plugins/solarvisionos/.claude-plugin/plugin.json");
   assert.equal(p.privacyPolicyUrl, "https://solarvisionos.com/legal/privacy");
 });
+
+test("plugin.json fills the directory listing name and links", () => {
+  const p = readJson("plugins/solarvisionos/.claude-plugin/plugin.json");
+  assert.equal(p.displayName, "SolarVisionOS");
+  assert.equal(p.supportUrl, "https://solarvisionos.com/support");
+  assert.equal(p.termsOfServiceUrl, "https://solarvisionos.com/legal/terms");
+  assert.equal(p.repository, "https://github.com/luivc1/solarvisionos-claude-plugin");
+  assert.equal(p.documentationUrl, "https://github.com/luivc1/solarvisionos-claude-plugin#readme");
+});
