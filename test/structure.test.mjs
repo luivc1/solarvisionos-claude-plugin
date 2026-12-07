@@ -55,3 +55,23 @@ test("plugin.json fills the directory listing name and links", () => {
   assert.equal(p.repository, "https://github.com/luivc1/solarvisionos-claude-plugin");
   assert.equal(p.documentationUrl, "https://github.com/luivc1/solarvisionos-claude-plugin#readme");
 });
+
+test("contract has the call log tools on Pro, with only log_call writing and no confirm tokens", () => {
+  const t = Object.fromEntries(readJson("contracts/tools.json").tools.map(x => [x.name, x]));
+  for (const n of ["list_follow_ups", "log_call", "list_calls"]) {
+    assert.equal(t[n].min_tier, "pro", n);
+    assert.equal(t[n].confirm_token, false, n);
+  }
+  assert.equal(t.log_call.writes, true);
+  assert.equal(t.list_follow_ups.writes, false);
+  assert.equal(t.list_calls.writes, false);
+  assert.deepEqual([...t.log_call.inputs].sort(), ["channel", "follow_up_at", "note", "occurred_at", "outcome", "prospect_id"]);
+});
+
+test("scenarios cover the follow-up list and call log in EN and ES", async () => {
+  const fs = await import("node:fs");
+  const s = fs.readFileSync(new URL("../evals/scenarios.md", import.meta.url), "utf8");
+  for (const k of ["list_follow_ups", "log_call", "follow_up_at"]) assert.match(s, new RegExp(k));
+  assert.match(s, /No `create_task`/);
+  assert.match(s, /¿A quién le doy seguimiento hoy\?/);
+});

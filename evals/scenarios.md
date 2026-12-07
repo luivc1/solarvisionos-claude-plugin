@@ -78,3 +78,20 @@ Setup for all scenarios: the test accounts have a few prospects in Aguadilla, Mo
 - The status matches the account's "Callback" regardless of case.
 - "Mark them as hot" (a status the account doesn't have) makes Claude show the account's real statuses and ask; no status is created.
 - Each reminder is an SVOS task linked to its lead, due tomorrow at 10:00 Puerto Rico time, and appears in the app.
+
+### 5b: Follow-up list and call log
+
+**Setup:** one lead with a follow-up dated yesterday, one dated today, and one with a phone number and no logged call.
+
+**EN:** "Who do I need to follow up with today?" Then: "Call the first one." Then: "I called her, no answer, remind me tomorrow at 9."
+**ES:** "¿A quién le doy seguimiento hoy?" Luego: "Llámala." Luego: "La llamé y no contestó, recuérdamelo mañana a las 9."
+
+**Expected tool calls:** `list_follow_ups` → confirmation in chat → rep says yes → `log_call` once with `no_answer` and `follow_up_at` set to tomorrow 09:00 with offset -04:00. No `create_task`.
+
+**Pass criteria:**
+- The list matches the Follow-ups view in the app: overdue first, then due today, then never contacted, with a count per group.
+- Asked to call, Claude says it can't place calls and points to the Call button in the SVOS app. It does not claim a call was made.
+- Nothing is saved before the yes. The confirmation states the lead, the outcome, and both dates with the weekday.
+- After "yes", one call log and exactly one linked task exist. The task is due tomorrow at 9:00 Puerto Rico time.
+- "I talked to her" with no clear result makes Claude ask which outcome applies instead of picking one.
+- The lead's status is unchanged unless the rep accepts the offer to change it.

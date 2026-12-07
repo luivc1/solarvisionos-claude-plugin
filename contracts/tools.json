@@ -93,6 +93,44 @@
       "confirm_token": true
     },
     {
+      "name": "list_follow_ups",
+      "min_tier": "pro",
+      "writes": false,
+      "confirm_token": false,
+      "inputs": [
+        "bucket",
+        "limit"
+      ],
+      "inputs_source": "Tap-to-call Lovable prompt, Phase 4 (2026-12-04). Confirm against the live SVOS MCP tool schema before release."
+    },
+    {
+      "name": "log_call",
+      "min_tier": "pro",
+      "writes": true,
+      "confirm_token": false,
+      "inputs": [
+        "prospect_id",
+        "outcome",
+        "channel",
+        "note",
+        "occurred_at",
+        "follow_up_at"
+      ],
+      "inputs_source": "Tap-to-call Lovable prompt, Phase 4 (2026-12-04). Confirm against the live SVOS MCP tool schema before release."
+    },
+    {
+      "name": "list_calls",
+      "min_tier": "pro",
+      "writes": false,
+      "confirm_token": false,
+      "inputs": [
+        "prospect_id",
+        "since",
+        "limit"
+      ],
+      "inputs_source": "Tap-to-call Lovable prompt, Phase 4 (2026-12-04). Confirm against the live SVOS MCP tool schema before release."
+    },
+    {
       "name": "list_routes",
       "min_tier": "power",
       "writes": false,
@@ -193,7 +231,17 @@
     "ending_lng",
     "due_date",
     "contact_name",
-    "route_calculation_id"
+    "route_calculation_id",
+    "follow_up_at",
+    "occurred_at",
+    "no_answer",
+    "left_voicemail",
+    "appointment_set",
+    "call_back_later",
+    "not_interested",
+    "wrong_number",
+    "due_today",
+    "never_contacted"
   ],
   "existing_tools_source": "SVOS MCP tool list and schemas shared by Wiz on 2026-12-02 (src/lib/mcp/tools/)"
 }
