@@ -96,3 +96,12 @@ test("basics describes the call log and routes call logging to follow-ups", () =
   assert.match(b, /You can't place them/);
   assert.match(b, /logging calls.*svos-follow-ups/);
 });
+
+test("who-to-call also shows overdue and due-today reminder tasks, without doubling call follow-ups", () => {
+  const b = readSkill("svos-follow-ups").body;
+  const sec = b.split("## Who needs a follow-up")[1].split("\n## ")[0];
+  assert.match(sec, /`list_tasks`/);
+  assert.match(sec, /`pending`/);
+  assert.match(sec, /due before the end of today/i);
+  assert.match(sec, /only once/i);
+});

@@ -27,8 +27,9 @@ Use `list_follow_ups` when the rep asks who to call, who is pending, or what is 
 1. Call it with no bucket to get everything, or with `overdue`, `due_today`, or `never_contacted` when the rep asks for one group only. `limit` goes up to 100.
 2. Show the leads in this order: overdue first, then due today, then never contacted. Give the count for each group. For each lead: name or address, the last outcome in the rep's language (or that there's no contact yet), and the follow-up date if there is one.
 3. SVOS leaves out leads whose last call ended in not interested or wrong number. Don't add them back.
-4. You can't place calls. To call, the rep opens the lead in the SVOS app, or Follow-ups in the Leads tab, and taps Call or WhatsApp. Say so once if they ask you to call someone.
-5. Offer next steps: log the calls as they make them, find which of these leads are nearest (svos-find-nearby), or change a status.
+4. `list_follow_ups` only knows follow-up dates from logged calls. Reminders the rep set another way are tasks, so also call `list_tasks` with status `pending` and keep the ones due before the end of today in Puerto Rico. Show them in the same overdue and due-today groups, marked as reminders, with the task title. A reminder that `log_call` created for the same lead and the same date is the same follow-up: show it only once.
+5. You can't place calls. To call, the rep opens the lead in the SVOS app, or Follow-ups in the Leads tab, and taps Call or WhatsApp. Say so once if they ask you to call someone.
+6. Offer next steps: log the calls as they make them, find which of these leads are nearest (svos-find-nearby), or change a status.
 
 To look back at earlier calls ("what happened last time with Juan?"), use `list_calls` with the lead's `prospect_id`, or with `since` for a date range.
 
