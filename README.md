@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Proprietary" src="https://img.shields.io/badge/license-Proprietary-B3470A?style=flat-square"></a>
-  <a href="plugins/solarvisionos/.claude-plugin/plugin.json"><img alt="Version 0.1.1" src="https://img.shields.io/badge/version-0.1.1-F8761F?style=flat-square"></a>
+  <a href="plugins/solarvisionos/.claude-plugin/plugin.json"><img alt="Version 0.1.2" src="https://img.shields.io/badge/version-0.1.2-F8761F?style=flat-square"></a>
   <a href="#install"><img alt="Claude plugin" src="https://img.shields.io/badge/Claude-plugin-D97757?style=flat-square&logo=claude&logoColor=white"></a>
   <a href="https://modelcontextprotocol.io"><img alt="MCP: Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable%20HTTP-14110D?style=flat-square"></a>
   <a href="#requirements"><img alt="SVOS plan: Pro and up" src="https://img.shields.io/badge/SVOS%20plan-Pro%2B-F8761F?style=flat-square"></a>
@@ -25,6 +25,7 @@ Manage your SolarVisionOS prospects, routes, mileage, and follow-ups by chatting
 | "Add these leads" (paste a list, even with rough locations like "frente a la iglesia en Moca") | Adds the leads, finds their map location, flags the ones it can't place | Pro |
 | "Which leads are closest to Aguadilla?" | Lists your nearest leads with distances | Pro |
 | "Mark these as callback, then set reminders for tomorrow at 10am" | Updates statuses and creates follow-up tasks | Pro |
+| "Who do I need to follow up with today?" then "Log that I called María, no answer, remind me tomorrow at 9" | Shows the leads that are overdue, due today, or never contacted, and logs the calls you made with their reminder | Pro |
 | "Plan tomorrow's route through my leads in Mayagüez" | Builds a route ordered for the shortest drive | Power |
 | "Calculate today's mileage and add it" | Logs the miles and the IRS deduction to your ledger | Power |
 
@@ -138,6 +139,7 @@ Maneja tus prospectos, rutas, millaje y seguimientos de SolarVisionOS conversand
 | "Añade estos prospectos" (pega una lista, aunque tenga ubicaciones aproximadas como "frente a la iglesia en Moca") | Añade los prospectos, les busca la ubicación en el mapa y te avisa cuáles no pudo ubicar | Pro |
 | "¿Cuáles prospectos están más cerca de Aguadilla?" | Te da tus prospectos más cercanos con la distancia | Pro |
 | "Márcalos como callback y ponme recordatorios para mañana a las 10am" | Cambia los estatus y crea las tareas de seguimiento | Pro |
+| "¿A quién le doy seguimiento hoy?" y luego "Registra que llamé a María y no contestó, recuérdamelo mañana a las 9" | Te muestra los prospectos atrasados, para hoy o sin contactar, y registra las llamadas que hiciste con su recordatorio | Pro |
 | "Ármame la ruta de mañana con mis prospectos en Mayagüez" | Arma una ruta en el orden más corto para guiar | Power |
 | "Calcula el millaje de hoy y añádelo" | Registra las millas y la deducción del IRS en tu libro de gastos | Power |
 

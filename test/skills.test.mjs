@@ -76,3 +76,32 @@ test("follow-ups uses the rep's statuses and creates SVOS tasks with PR time", (
   assert.match(b, /-04:00/);
   assert.match(b, /calendar/i);
 });
+
+test("follow-ups lists who to call and logs calls without placing them, guessing, or doubling reminders", () => {
+  const b = readSkill("svos-follow-ups").body;
+  for (const n of ["list_follow_ups", "log_call", "list_calls", "follow_up_at", "occurred_at"]) assert.match(b, new RegExp("`" + n + "`"));
+  for (const o of ["no_answer", "left_voicemail", "appointment_set", "call_back_later", "not_interested", "wrong_number"]) assert.match(b, new RegExp("`" + o + "`"));
+  assert.match(b, /can't place calls/i);
+  assert.match(b, /never places one/i);
+  assert.match(b, /never guess an outcome/i);
+  assert.match(b, /confirm in chat before saving/i);
+  assert.match(b, /do not also call `create_task`/i);
+  assert.match(b, /doesn't change the lead's status/i);
+  assert.match(b, /isn't available in the connector/i);
+});
+
+test("basics describes the call log and routes call logging to follow-ups", () => {
+  const b = readSkill("svos-basics").body;
+  assert.match(b, /\*\*Call log:\*\*/);
+  assert.match(b, /You can't place them/);
+  assert.match(b, /logging calls.*svos-follow-ups/);
+});
+
+test("who-to-call also shows overdue and due-today reminder tasks, without doubling call follow-ups", () => {
+  const b = readSkill("svos-follow-ups").body;
+  const sec = b.split("## Who needs a follow-up")[1].split("\n## ")[0];
+  assert.match(sec, /`list_tasks`/);
+  assert.match(sec, /`pending`/);
+  assert.match(sec, /due before the end of today/i);
+  assert.match(sec, /only once/i);
+});
