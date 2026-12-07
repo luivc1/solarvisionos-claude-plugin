@@ -25,7 +25,7 @@ Use `list_prospects` with the rep's status name (`limit` up to 200). If it retur
 Use `list_follow_ups` when the rep asks who to call, who is pending, or what is due ("who do I need to call today?", "¿a quién le doy seguimiento hoy?").
 
 1. Call it with no bucket to get everything, or with `overdue`, `due_today`, or `never_contacted` when the rep asks for one group only. `limit` goes up to 100.
-2. Show the leads in this order: overdue first, then due today, then never contacted. Give the count for each group. For each lead: name, town, the last contact (when, and the outcome in the rep's language), and the follow-up date if there is one.
+2. Show the leads in this order: overdue first, then due today, then never contacted. Give the count for each group. For each lead: name or address, the last outcome in the rep's language (or that there's no contact yet), and the follow-up date if there is one.
 3. SVOS leaves out leads whose last call ended in not interested or wrong number. Don't add them back.
 4. You can't place calls. To call, the rep opens the lead in the SVOS app, or Follow-ups in the Leads tab, and taps Call or WhatsApp. Say so once if they ask you to call someone.
 5. Offer next steps: log the calls as they make them, find which of these leads are nearest (svos-find-nearby), or change a status.

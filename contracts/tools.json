@@ -101,7 +101,7 @@
         "bucket",
         "limit"
       ],
-      "inputs_source": "Tap-to-call Lovable prompt, Phase 4 (2026-12-04). Confirm against the live SVOS MCP tool schema before release."
+      "inputs_source": "SVOS app source src/lib/mcp/tools at commit 2adece9 (Tap to Call run 4, 2026-12-07). Hidden until CALL_LOG_PUBLIC is on; recheck on the live server after publish."
     },
     {
       "name": "log_call",
@@ -116,7 +116,7 @@
         "occurred_at",
         "follow_up_at"
       ],
-      "inputs_source": "Tap-to-call Lovable prompt, Phase 4 (2026-12-04). Confirm against the live SVOS MCP tool schema before release."
+      "inputs_source": "SVOS app source src/lib/mcp/tools at commit 2adece9 (Tap to Call run 4, 2026-12-07). Hidden until CALL_LOG_PUBLIC is on; recheck on the live server after publish."
     },
     {
       "name": "list_calls",
@@ -128,7 +128,7 @@
         "since",
         "limit"
       ],
-      "inputs_source": "Tap-to-call Lovable prompt, Phase 4 (2026-12-04). Confirm against the live SVOS MCP tool schema before release."
+      "inputs_source": "SVOS app source src/lib/mcp/tools at commit 2adece9 (Tap to Call run 4, 2026-12-07). Hidden until CALL_LOG_PUBLIC is on; recheck on the live server after publish."
     },
     {
       "name": "list_routes",
