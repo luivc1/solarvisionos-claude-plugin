@@ -7,6 +7,7 @@
     "url": "https://solarvisionos.com"
   },
   "homepage": "https://solarvisionos.com",
+  "icon": ".claude-plugin/icon.png",
   "keywords": [
     "solar",
     "crm",
