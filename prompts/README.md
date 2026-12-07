@@ -45,6 +45,12 @@ Copy-ready prompts for the SolarVisionOS plugin in Claude (and the SVOS connecto
 | PB-2 | After canvassing | Pro | [Daily playbooks](07-daily-playbooks.md) |
 | PB-3 | End of day | Power | [Daily playbooks](07-daily-playbooks.md) |
 | PB-4 | Weekly review | Power | [Daily playbooks](07-daily-playbooks.md) |
+| CL-1 | Who to call today | Pro | [Calls and follow-ups](08-calls.md) |
+| CL-2 | Log a call with a reminder | Pro | [Calls and follow-ups](08-calls.md) |
+| CL-3 | Log a WhatsApp message | Pro | [Calls and follow-ups](08-calls.md) |
+| CL-4 | Log several calls | Pro | [Calls and follow-ups](08-calls.md) |
+| CL-5 | Call history | Pro | [Calls and follow-ups](08-calls.md) |
+| CL-6 | Only what's overdue | Pro | [Calls and follow-ups](08-calls.md) |
 
 ## By category · Por categoría
 
@@ -55,5 +61,6 @@ Copy-ready prompts for the SolarVisionOS plugin in Claude (and the SVOS connecto
 - [Plan routes · Planificar rutas](05-routes.md): RT-1, RT-2, RT-3, RT-4
 - [Log mileage · Registrar millaje](06-mileage.md): MI-1, MI-2, MI-3, MI-4
 - [Daily playbooks · Rutinas del día](07-daily-playbooks.md): PB-1, PB-2, PB-3, PB-4
+- [Calls and follow-ups · Llamadas y seguimientos](08-calls.md): CL-1, CL-2, CL-3, CL-4, CL-5, CL-6
 
 Setup and full instructions: see the [README](../README.md). Proprietary, see [LICENSE](../LICENSE).
