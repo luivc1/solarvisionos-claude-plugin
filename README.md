@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Proprietary" src="https://img.shields.io/badge/license-Proprietary-B3470A?style=flat-square"></a>
-  <a href="plugins/solarvisionos/.claude-plugin/plugin.json"><img alt="Version 0.1.1" src="https://img.shields.io/badge/version-0.1.1-F8761F?style=flat-square"></a>
+  <a href="plugins/solarvisionos/.claude-plugin/plugin.json"><img alt="Version 0.1.2" src="https://img.shields.io/badge/version-0.1.2-F8761F?style=flat-square"></a>
   <a href="#install"><img alt="Claude plugin" src="https://img.shields.io/badge/Claude-plugin-D97757?style=flat-square&logo=claude&logoColor=white"></a>
   <a href="https://modelcontextprotocol.io"><img alt="MCP: Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable%20HTTP-14110D?style=flat-square"></a>
   <a href="#requirements"><img alt="SVOS plan: Pro and up" src="https://img.shields.io/badge/SVOS%20plan-Pro%2B-F8761F?style=flat-square"></a>
