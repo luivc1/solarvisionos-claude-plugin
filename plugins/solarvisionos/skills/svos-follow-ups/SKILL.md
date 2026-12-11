@@ -58,7 +58,7 @@ Several calls at once ("llamé a los cuatro del callback y ninguno contestó"): 
 
 ## Set reminders
 
-Reminders are SVOS tasks. They show up in SVOS and on the rep's connected calendar (Google Calendar, Cal.com, or Calendly), so their phone reminds them. You can't remind them later yourself, so don't promise that. Use these steps for reminders that aren't part of a call the rep is logging.
+Reminders are SVOS tasks. They show up in SVOS and on the rep's connected calendar (Google Calendar, Calendly, or Cal), so their phone reminds them. You can't remind them later yourself, so don't promise that. Use these steps for reminders that aren't part of a call the rep is logging.
 
 1. Confirm the date and time. Offer one time for all ("all tomorrow at 10am?") or a time per lead. Times are Puerto Rico time.
 2. Confirm in chat: how many tasks, the title for each (for example "Llamar a Juan Pérez (callback)"), and the due date and time.
