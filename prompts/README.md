@@ -7,7 +7,7 @@ Copy-ready prompts for the SolarVisionOS plugin in Claude (and the SVOS connecto
 ## How to use · Cómo usarlos
 
 1. Copy a prompt and replace everything in `[brackets]` with your details. / Copia un prompt y cambia todo lo que está entre `[corchetes]` por tus datos.
-2. Claude always shows a preview and waits for your yes before saving anything. / Claude siempre te enseña una vista previa y espera tu sí antes de guardar.
+2. Before saving, Claude shows you what will change and asks for your yes. Read it before you answer. / Antes de guardar, Claude te enseña lo que va a cambiar y te pide el sí. Léelo antes de contestar.
 3. Dates and times are Puerto Rico time. / Las fechas y horas son hora de Puerto Rico.
 
 **Plans:** Pro covers leads, nearby, statuses, reminders and Notion. Power adds routes and mileage. / **Planes:** Pro incluye prospectos, cercanos, estatus, recordatorios y Notion. Power añade rutas y millaje.
