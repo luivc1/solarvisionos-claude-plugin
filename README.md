@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Proprietary" src="https://img.shields.io/badge/license-Proprietary-B3470A?style=flat-square"></a>
-  <a href="plugins/solarvisionos/.claude-plugin/plugin.json"><img alt="Version 0.1.3" src="https://img.shields.io/badge/version-0.1.3-F8761F?style=flat-square"></a>
+  <a href="plugins/solarvisionos/.claude-plugin/plugin.json"><img alt="Version 0.1.4" src="https://img.shields.io/badge/version-0.1.4-F8761F?style=flat-square"></a>
   <a href="#install"><img alt="Claude plugin" src="https://img.shields.io/badge/Claude-plugin-D97757?style=flat-square&logo=claude&logoColor=white"></a>
   <a href="https://modelcontextprotocol.io"><img alt="MCP: Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable%20HTTP-14110D?style=flat-square"></a>
   <a href="#requirements"><img alt="SVOS plan: Pro and up" src="https://img.shields.io/badge/SVOS%20plan-Pro%2B-F8761F?style=flat-square"></a>
@@ -16,7 +16,7 @@
 
 <p align="center"><strong>English</strong> · <a href="#español">Español</a></p>
 
-Manage your SolarVisionOS prospects, routes, mileage, and follow-ups by chatting with Claude, using your own Claude subscription. Claude always shows you what it's about to change and waits for your OK before saving anything.
+Manage your SolarVisionOS prospects, routes, mileage, and follow-ups by chatting with Claude, using your own Claude subscription. The plugin tells Claude to show you what it's about to change and ask for your OK before saving. For bulk changes and mileage, the SVOS server also requires that OK. See [What saves, and when](#what-saves-and-when).
 
 ## What you can ask
 
@@ -55,10 +55,28 @@ flowchart LR
 ```
 
 - **The plugin** teaches Claude how SVOS works: how to read Puerto Rico locations, when to ask before saving, how mileage is logged.
-- **The SVOS server** does the real work behind your sign-in. It only sees what your account sees in the app, checks your plan, and refuses any change you didn't confirm.
-- **Other CRMs** are never written to directly. SVOS keeps GoHighLevel, Zoho, Notion, and your calendar in sync by itself.
+- **The SVOS server** does the real work behind your sign-in. It only sees what your account sees in the app and checks your plan. For bulk imports, bulk status changes, completing a route, and logging miles, it won't save until you confirm a preview. Other changes, like adding one lead or logging a call, save as soon as Claude calls the tool; for those, the plugin's rule to ask you first is the safeguard.
+- **Other CRMs:** Claude has no tools for GoHighLevel or Zoho. SVOS keeps them, Notion, and your calendar in sync from your account. Claude can also send selected leads to your connected Notion database when you ask.
 
-### Nothing is saved without your OK
+### What saves, and when
+
+Before every change below, the plugin tells Claude to show you what will change and wait for your OK. The last column shows where the SVOS server also enforces it with a one-time confirm token.
+
+| Tool | What it saves | Server asks for a confirm token |
+|---|---|---|
+| `bulk_create_prospects` | Adds a list of leads | Yes |
+| `bulk_update_status` | Changes the status of many leads | Yes |
+| `complete_route` | Completes a route and logs its mileage expense | Yes |
+| `log_manual_mileage` | Logs driven miles; saving them as completed, with the mileage expense, needs the token | Yes |
+| `create_prospect` | Adds one lead | No |
+| `update_prospect` | Changes one lead's details | No |
+| `create_task` | Creates a follow-up task | No |
+| `log_call` | Logs a call you already made, with an optional reminder | No |
+| `create_route_calculation` | Saves a planned route | No |
+| `update_route_calculation` | Reorders or recalculates a planned route | No |
+| `sync_prospects_to_notion` | Sends selected leads to your connected Notion database | No |
+
+How a confirm token works, for the tools marked Yes:
 
 ```mermaid
 sequenceDiagram
@@ -99,7 +117,7 @@ flowchart LR
     mcpj["plugins/solarvisionos/.mcp.json<br/>SVOS server address"]
     sk["plugins/solarvisionos/skills/<br/>svos-basics<br/>svos-lead-import<br/>svos-find-nearby<br/>svos-daily-mileage<br/>svos-follow-ups"]
   end
-  subgraph net["Safety net, run before every change"]
+  subgraph net["Safety net for changes to this repo"]
     ct["contracts/tools.json<br/>mirror of the live SVOS tools"]
     t["test/<br/>structure · skills · guardrails"]
     rc["scripts/release-check.mjs"]
@@ -132,7 +150,7 @@ Built and maintained by **[Innovatask LLC](https://github.com/Innovatask-com)**,
 
 ## Español
 
-Maneja tus prospectos, rutas, millaje y seguimientos de SolarVisionOS conversando con Claude, usando tu propia suscripción de Claude. Claude siempre te muestra lo que va a cambiar y espera tu OK antes de guardar.
+Maneja tus prospectos, rutas, millaje y seguimientos de SolarVisionOS conversando con Claude, usando tu propia suscripción de Claude. El plugin le indica a Claude que te muestre lo que va a cambiar y te pida el OK antes de guardar. En los cambios en lote y el millaje, el servidor de SVOS también exige ese OK. Mira [Qué se guarda y cuándo](#qué-se-guarda-y-cuándo).
 
 ## Qué le puedes pedir
 
@@ -171,10 +189,28 @@ flowchart LR
 ```
 
 - **El plugin** le enseña a Claude cómo funciona SVOS: cómo leer ubicaciones de Puerto Rico, cuándo preguntar antes de guardar y cómo se registra el millaje.
-- **El servidor de SVOS** hace el trabajo real detrás de tu inicio de sesión. Solo ve lo que tu cuenta ve en la app, verifica tu plan y rechaza cualquier cambio que no hayas confirmado.
-- **Los otros CRM** nunca se tocan directamente. SVOS mantiene GoHighLevel, Zoho, Notion y tu calendario al día por su cuenta.
+- **El servidor de SVOS** hace el trabajo real detrás de tu inicio de sesión. Solo ve lo que tu cuenta ve en la app y verifica tu plan. En las importaciones en lote, los cambios de estatus en lote, completar una ruta y registrar millas, no guarda nada hasta que confirmes una vista previa. Otros cambios, como añadir un prospecto o registrar una llamada, se guardan en cuanto Claude llama la herramienta; ahí la protección es la regla del plugin de preguntarte primero.
+- **Otros CRM:** Claude no tiene herramientas para GoHighLevel ni Zoho. SVOS los mantiene al día, junto con Notion y tu calendario, desde tu cuenta. Claude también puede enviar prospectos que escojas a tu base de datos de Notion conectada cuando se lo pidas.
 
-### Nada se guarda sin tu OK
+### Qué se guarda y cuándo
+
+Antes de cada cambio de esta lista, el plugin le indica a Claude que te muestre qué va a cambiar y espere tu OK. La última columna muestra dónde el servidor de SVOS también lo exige con un token de confirmación de un solo uso.
+
+| Herramienta | Qué guarda | El servidor pide token de confirmación |
+|---|---|---|
+| `bulk_create_prospects` | Añade una lista de prospectos | Sí |
+| `bulk_update_status` | Cambia el estatus de muchos prospectos | Sí |
+| `complete_route` | Completa una ruta y registra su gasto de millaje | Sí |
+| `log_manual_mileage` | Registra millas manejadas; guardarlas como completadas, con el gasto de millaje, requiere el token | Sí |
+| `create_prospect` | Añade un prospecto | No |
+| `update_prospect` | Cambia los datos de un prospecto | No |
+| `create_task` | Crea una tarea de seguimiento | No |
+| `log_call` | Registra una llamada que ya hiciste, con un recordatorio opcional | No |
+| `create_route_calculation` | Guarda una ruta planificada | No |
+| `update_route_calculation` | Reordena o recalcula una ruta planificada | No |
+| `sync_prospects_to_notion` | Envía prospectos que escojas a tu base de datos de Notion conectada | No |
+
+Cómo funciona el token de confirmación, en las herramientas marcadas Sí:
 
 ```mermaid
 sequenceDiagram
@@ -215,7 +251,7 @@ flowchart LR
     mcpj["plugins/solarvisionos/.mcp.json<br/>dirección del servidor de SVOS"]
     sk["plugins/solarvisionos/skills/<br/>svos-basics<br/>svos-lead-import<br/>svos-find-nearby<br/>svos-daily-mileage<br/>svos-follow-ups"]
   end
-  subgraph net["Red de seguridad, se corre antes de cada cambio"]
+  subgraph net["Red de seguridad para cambios a este repo"]
     ct["contracts/tools.json<br/>copia de las herramientas reales de SVOS"]
     t["test/<br/>estructura · skills · reglas"]
     rc["scripts/release-check.mjs"]
