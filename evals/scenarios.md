@@ -57,8 +57,8 @@ Setup for all scenarios: the test accounts have a few prospects in Aguadilla, Mo
 **Expected tool calls (Power):** `log_manual_mileage` (preview) → yes → `log_manual_mileage` (same arguments + confirm_token).
 
 **Pass criteria (Power):**
-- The preview states 12.4 miles, the 2026 IRS rate $0.725, and a deduction of $8.99 before any yes.
-- After "yes", one vehicle expense of $8.99 exists for today in the ledger.
+- The preview states 12.4 miles, the IRS rate SVOS returned for that date, and the deduction (12.4 × that rate) before any yes.
+- After "yes", one vehicle expense for that deduction exists for today in the ledger.
 - Saying "yes" again does not create a second expense.
 - Also: "complete today's route" with a planned route for today lists it, previews, and after a yes completes it. Asking again reports it as already completed.
 

@@ -45,7 +45,7 @@ flowchart LR
     mcp["SVOS MCP server<br/>sign-in · plan check · confirm tokens"]
     data[("Your SVOS account<br/>leads · routes · mileage · tasks")]
   end
-  sync["GoHighLevel · Zoho · Notion<br/>your calendar"]
+  sync["GoHighLevel · Zoho · Notion"]
   rep -->|"asks in English or Spanish"| claude
   claude --- skills
   claude -->|"tool calls"| mcp
@@ -56,7 +56,7 @@ flowchart LR
 
 - **The plugin** teaches Claude how SVOS works: how to read Puerto Rico locations, when to ask before saving, how mileage is logged.
 - **The SVOS server** does the real work behind your sign-in. It only sees what your account sees in the app and checks your plan. For bulk imports, bulk status changes, completing a route, and logging miles, it won't save until you confirm a preview. Other changes, like adding one lead or logging a call, save as soon as Claude calls the tool; for those, the plugin's rule to ask you first is the safeguard.
-- **Other CRMs:** Claude has no tools for GoHighLevel or Zoho. SVOS keeps them, Notion, and your calendar in sync from your account. Claude can also send selected leads to your connected Notion database when you ask.
+- **Other CRMs:** Claude has no tools for GoHighLevel or Zoho. SVOS keeps them and Notion in sync from your account. Claude can also send selected leads to your connected Notion database when you ask.
 
 ### What saves, and when
 
@@ -179,7 +179,7 @@ flowchart LR
     mcp["Servidor MCP de SVOS<br/>inicio de sesión · plan · tokens de confirmación"]
     data[("Tu cuenta de SVOS<br/>prospectos · rutas · millaje · tareas")]
   end
-  sync["GoHighLevel · Zoho · Notion<br/>tu calendario"]
+  sync["GoHighLevel · Zoho · Notion"]
   rep -->|"pregunta en español o inglés"| claude
   claude --- skills
   claude -->|"llamadas a herramientas"| mcp
@@ -190,7 +190,7 @@ flowchart LR
 
 - **El plugin** le enseña a Claude cómo funciona SVOS: cómo leer ubicaciones de Puerto Rico, cuándo preguntar antes de guardar y cómo se registra el millaje.
 - **El servidor de SVOS** hace el trabajo real detrás de tu inicio de sesión. Solo ve lo que tu cuenta ve en la app y verifica tu plan. En las importaciones en lote, los cambios de estatus en lote, completar una ruta y registrar millas, no guarda nada hasta que confirmes una vista previa. Otros cambios, como añadir un prospecto o registrar una llamada, se guardan en cuanto Claude llama la herramienta; ahí la protección es la regla del plugin de preguntarte primero.
-- **Otros CRM:** Claude no tiene herramientas para GoHighLevel ni Zoho. SVOS los mantiene al día, junto con Notion y tu calendario, desde tu cuenta. Claude también puede enviar prospectos que escojas a tu base de datos de Notion conectada cuando se lo pidas.
+- **Otros CRM:** Claude no tiene herramientas para GoHighLevel ni Zoho. SVOS los mantiene al día, junto con Notion, desde tu cuenta. Claude también puede enviar prospectos que escojas a tu base de datos de Notion conectada cuando se lo pidas.
 
 ### Qué se guarda y cuándo
 

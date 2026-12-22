@@ -59,3 +59,35 @@ for (const [lang, start, end] of [
     for (const t of writeTools) assert.equal(rows.get(t.name), t.confirm_token, `${t.name}: confirm token column`);
   });
 }
+
+// Feature claims the SVOS app doesn't back today (checked against the app on 2026-12-22):
+// - tasks and reminders live on the SVOS Tasks page; no integration sends them to Google
+//   Calendar, Calendly or Cal, and the calendar connection only reads events in.
+// - the 500-mile limit applies to one entry, not to a day.
+// - the IRS rate changed mid-year (72.5¢ to 76¢ from July 1, 2026), so docs must not
+//   promise one fixed rate; Claude states the rate SVOS returns.
+import { readdirSync, statSync } from "node:fs";
+import path from "node:path";
+
+function markdown(dir) {
+  return readdirSync(dir).flatMap((name) => {
+    const p = path.join(dir, name);
+    if (statSync(p).isDirectory()) return markdown(p);
+    return p.endsWith(".md") ? [p] : [];
+  });
+}
+
+const DOCS = ["README.md", ...markdown("prompts"), ...markdown("plugins/solarvisionos/skills")];
+const FEATURE_CLAIMS = [
+  [/connected calendar|calendario conectado|on (their|your|the rep's) calendar|en tu calendario|reaches the rep's calendar|appear in their calendar/i, "tasks don't reach outside calendars"],
+  [/your calendar in sync|y tu calendario/i, "SVOS doesn't keep calendars in sync"],
+  [/500 miles per day|500 millas por día/i, "the limit is per entry"],
+  [/\$0\.725 per mile|\$0\.725 por milla/i, "the rate depends on the date"],
+];
+
+for (const doc of DOCS) {
+  test(`${doc} makes no feature claim the app doesn't back`, () => {
+    const text = readFileSync(doc, "utf8");
+    for (const [claim, why] of FEATURE_CLAIMS) assert.doesNotMatch(text, claim, why);
+  });
+}

@@ -51,19 +51,19 @@ If `list_follow_ups` or `log_call` isn't available in the connector, tell the re
    A WhatsApp message uses the channel `whatsapp` and needs no outcome.
 3. Work out the times in Puerto Rico time, as ISO 8601 with the -04:00 offset: when the call happened (`occurred_at`, now unless the rep says otherwise) and the follow-up if they asked for one (`follow_up_at`).
 4. Confirm in chat before saving: the lead, the outcome, the date of the call with the weekday, any note, and the follow-up date and time.
-5. After a yes, call `log_call` once. When `follow_up_at` is set, SVOS creates the reminder task itself, and it reaches the rep's calendar like any other task. Do not also call `create_task` for that follow-up, or the rep gets two reminders.
+5. After a yes, call `log_call` once. When `follow_up_at` is set, SVOS creates the reminder task itself, and it shows on the rep's Tasks page in SVOS like any other task. Do not also call `create_task` for that follow-up, or the rep gets two reminders.
 6. Report what was saved. Logging a call doesn't change the lead's status. If the outcome points to one (an appointment, a callback), offer to change it with the status steps above, using the rep's own status names.
 
 Several calls at once ("llamé a los cuatro del callback y ninguno contestó"): confirm the whole list in one message, then call `log_call` once per lead. Report how many were saved and name any that failed.
 
 ## Set reminders
 
-Reminders are SVOS tasks. They show up in SVOS and on the rep's connected calendar (Google Calendar, Calendly, or Cal), so their phone reminds them. You can't remind them later yourself, so don't promise that. Use these steps for reminders that aren't part of a call the rep is logging.
+Reminders are SVOS tasks. They show up on the Tasks page in SVOS. SVOS doesn't send them to Google Calendar, Calendly, or Cal, and you can't remind the rep later yourself, so don't promise a notification. Use these steps for reminders that aren't part of a call the rep is logging.
 
 1. Confirm the date and time. Offer one time for all ("all tomorrow at 10am?") or a time per lead. Times are Puerto Rico time.
 2. Confirm in chat: how many tasks, the title for each (for example "Llamar a Juan Pérez (callback)"), and the due date and time.
 3. After a yes, create one task per lead with `create_task`: the title, `due_date` as ISO 8601 with the Puerto Rico offset (for example 2026-12-03T10:00:00-04:00), the lead's `prospect_id`, and optionally a description and a priority (low, medium, or high; default medium). To check what's already scheduled, use `list_tasks`.
-4. Report what was created and remind them it will appear in their calendar if one is connected to SVOS.
+4. Report what was created and tell them they'll find it on their Tasks page in SVOS.
 
 ## Examples
 
