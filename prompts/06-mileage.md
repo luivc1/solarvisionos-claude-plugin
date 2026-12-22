@@ -1,8 +1,8 @@
 # Log mileage · Registrar millaje
 
-Power plan. Each entry goes to your ledger as an IRS deduction at $0.725 per mile (2026). Log only what you really drove.
+Power plan. Each entry goes to your ledger as an IRS deduction at the IRS rate for that date, which Claude shows you before saving. Log only what you really drove.
 
-*Plan Power. Cada registro va a tu libro como deducción del IRS a $0.725 por milla (2026). Registra solo lo que de verdad guiaste.*
+*Plan Power. Cada registro va a tu libro como deducción del IRS a la tarifa del IRS para esa fecha, que Claude te enseña antes de guardar. Registra solo lo que de verdad guiaste.*
 
 ### MI-1 · Complete today's route · Power
 
@@ -50,7 +50,7 @@ I drove [miles] miles today for work. Log it.
 Hoy guié [millas] millas de trabajo. Regístralo.
 ```
 
-Up to 500 miles per day. / *Hasta 500 millas por día.*
+Up to 500 miles in one entry; Claude won't split a day to get past it. / *Hasta 500 millas por registro; Claude no divide un día para pasarse del límite.*
 
 ### MI-4 · Log a past day · Power
 

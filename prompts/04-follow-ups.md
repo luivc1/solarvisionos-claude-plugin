@@ -1,8 +1,8 @@
 # Statuses and follow-ups · Estatus y seguimientos
 
-Use your own status names. Reminders become SVOS tasks on your connected calendar.
+Use your own status names. Reminders become tasks on your SVOS Tasks page.
 
-*Usa tus propios nombres de estatus. Los recordatorios se vuelven tareas de SVOS en tu calendario conectado.*
+*Usa tus propios nombres de estatus. Los recordatorios se vuelven tareas en tu página de Tareas de SVOS.*
 
 ### FU-1 · Change statuses · Pro
 
@@ -66,7 +66,7 @@ Remind me to call [name] on [day] at [time] about [topic].
 Recuérdame llamar a [nombre] el [día] a las [hora] sobre [tema].
 ```
 
-Shows on your connected calendar. / *Sale en tu calendario conectado.*
+Shows on your SVOS Tasks page. / *Sale en tu página de Tareas de SVOS.*
 
 ### FU-5 · Sync to Notion · Pro
 

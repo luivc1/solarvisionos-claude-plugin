@@ -9,7 +9,7 @@ Follow the rules in svos-basics. Mileage tools need the Power plan or higher.
 
 Every mileage entry becomes a vehicle expense in the rep's ledger and an IRS deduction. Logging the same day twice, or logging stops that weren't driven, overstates it. So:
 
-- Before any yes, always state the explicit date with the weekday, the miles, the IRS rate, and the deduction: "Wednesday, Dec 2: 42.8 miles at $0.725 = $31.03. Log it?" / "miércoles 2 de diciembre: 42.8 millas a $0.725 = $31.03. ¿Lo registro?"
+- Before any yes, always state the explicit date with the weekday, the miles, the IRS rate, and the deduction: "Wednesday, Dec 2: 42.8 miles at $0.76 = $32.53. Log it?" / "miércoles 2 de diciembre: 42.8 millas a $0.76 = $32.53. ¿Lo registro?" Use the rate and deduction SVOS returns in the preview; the IRS rate can change during a year.
 - Work out the date in Puerto Rico time (see svos-basics). Near midnight, ask which day.
 
 ## Step 0, on every path: check the day first
